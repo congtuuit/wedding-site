@@ -65,3 +65,37 @@ export function formatVND(amount: number): string {
     currency: "VND",
   }).format(amount);
 }
+
+/**
+ * Extract a YouTube video ID from standard watch, share, embed, or shorts URLs.
+ */
+export function extractYouTubeVideoId(url: string): string | null {
+  if (!url || typeof url !== "string") return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0];
+      return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    }
+
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      if (parsed.pathname === "/watch") {
+        const v = parsed.searchParams.get("v");
+        return v && /^[A-Za-z0-9_-]{11}$/.test(v) ? v : null;
+      }
+      const match = parsed.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);
+      if (match) return match[1];
+    }
+  } catch {
+    // Fallback regex if URL constructor fails
+    const match = trimmed.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return match ? match[1] : null;
+  }
+
+  return null;
+}

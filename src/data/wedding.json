@@ -27,6 +27,18 @@
     "tagline": "Save Our Date",
     "subTagline": "Chúng mình chính thức về chung một nhà"
   },
+  "videos": [
+    {
+      "youtubeUrl": "https://www.youtube.com/watch?v=n6oCd129ecE&list=PPSV",
+      "title": "Video Cưới",
+      "subtitle": "Khoảnh Khắc Hạnh Phúc"
+    },
+    {
+      "youtubeUrl": "https://www.youtube.com/watch?v=eYfNafc7eMg",
+      "title": "Video Cưới 2",
+      "subtitle": "Kỷ Niệm Yêu Thương"
+    }
+  ],
   "invitation": {
     "headline": "Thư Mời Tân Hôn",
     "quote": "Ngày hôm nay, chúng mình chọn nắm tay nhau, cùng bước vào những năm tháng dài rộng phía trước 🩷",

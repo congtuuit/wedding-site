@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { GalleryPhoto } from "@/types/wedding";
+import { GalleryPhoto, WeddingVideo } from "@/types/wedding";
 import { SectionDivider } from "@/components/ui/SectionDivider";
-import { Eye, ImageIcon, ChevronDown, ChevronUp } from "lucide-react";
+import { YouTubeEmbed } from "@/components/wedding/YouTubeEmbed";
+import { Eye, ImageIcon, ChevronDown, ChevronUp, Film } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 
 const Lightbox = dynamic(
@@ -15,13 +16,21 @@ const Lightbox = dynamic(
 
 interface GalleryProps {
   photos: GalleryPhoto[];
+  video?: WeddingVideo;
+  videos?: WeddingVideo[];
+  onVideoPlay?: () => void;
 }
 
-export const Gallery: React.FC<GalleryProps> = ({ photos }) => {
+export const Gallery: React.FC<GalleryProps> = ({ photos, video, videos, onVideoPlay }) => {
   const { dict } = useLocale();
   const [lightboxIndex, setLightboxIndex] = useState<number>(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+
+  const videoList = (videos && videos.length > 0 ? videos : video ? [video] : []).filter(
+    (item) => Boolean(item?.youtubeUrl)
+  );
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -46,6 +55,36 @@ export const Gallery: React.FC<GalleryProps> = ({ photos }) => {
         </p>
 
         <SectionDivider variant="botanical" className="my-4" />
+
+        {/* Featured Wedding Videos */}
+        {videoList.length > 0 && (
+          <div className="mt-6 mb-5 text-left">
+            <div className="flex items-center justify-between px-1 mb-2.5">
+              <div className="flex items-center gap-1.5">
+                <Film className="w-3.5 h-3.5 text-accent" />
+                <span className="text-[11px] uppercase font-sans tracking-[0.2em] text-accent font-semibold">
+                  {videoList[0].title || "Video Cưới"}
+                </span>
+              </div>
+              <span className="text-[11px] font-sans text-textMuted">
+                {videoList[0].subtitle || "Khoảnh Khắc Hạnh Phúc"}
+              </span>
+            </div>
+
+            <div className="space-y-3.5">
+              {videoList.map((item, idx) => (
+                <YouTubeEmbed
+                  key={`${item.youtubeUrl}-${idx}`}
+                  video={item}
+                  showHeader={false}
+                  isActivated={activeVideoIndex === idx}
+                  onActivate={() => setActiveVideoIndex(idx)}
+                  onPlay={onVideoPlay}
+                />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* 2-Column Masonry Gallery (Consistent on all devices within frame) */}
         <div className="columns-2 gap-2.5 space-y-2.5 mt-6 text-left">

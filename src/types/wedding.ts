@@ -76,6 +76,12 @@ export interface GalleryPhoto {
   aspectRatio?: "square" | "tall" | "wide";
 }
 
+export interface WeddingVideo {
+  youtubeUrl: string;
+  title?: string;
+  subtitle?: string;
+}
+
 export interface WeddingData {
   couple: CoupleInfo;
   hero: {
@@ -83,6 +89,8 @@ export interface WeddingData {
     tagline: string;
     subTagline: string;
   };
+  video?: WeddingVideo;
+  videos?: WeddingVideo[];
   invitation: {
     headline: string;
     quote: string;

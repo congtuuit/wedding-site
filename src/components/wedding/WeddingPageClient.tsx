@@ -101,6 +101,11 @@ export function WeddingPageClient({
     }
   };
 
+  const handleVideoPlay = () => {
+    musicRef.current?.pause();
+    pauseAutoScroll();
+  };
+
   const handleOpenInvitation = () => {
     if (typeof window !== "undefined") {
       window.scrollTo(0, 0);
@@ -230,7 +235,12 @@ export function WeddingPageClient({
 
       {/* 10. Wedding Photo Gallery & Lightbox */}
       <ScrollReveal direction="up" delay={100}>
-        <Gallery photos={weddingData.gallery} />
+        <Gallery
+          photos={weddingData.gallery}
+          video={weddingData.video}
+          videos={weddingData.videos}
+          onVideoPlay={handleVideoPlay}
+        />
       </ScrollReveal>
 
       {/* 11. RSVP Confirmation Section */}
