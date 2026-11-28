@@ -430,16 +430,16 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
                     className="min-w-[280px] max-w-[320px] sm:min-w-[320px] p-5 rounded-2xl bg-background border border-borderLight/90 hover:border-accent/50 shadow-sm hover:shadow-md transition-all duration-300 relative flex flex-col justify-between shrink-0 select-none text-left group cursor-pointer"
                   >
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2 min-w-0">
                           <div className="w-7 h-7 rounded-full bg-[#FCECEE] text-accent flex items-center justify-center text-xs font-heading font-bold border border-accent/20 shrink-0">
                             {item.senderName ? item.senderName.charAt(0).toUpperCase() : "K"}
                           </div>
-                          <p className="font-heading text-sm text-textMain font-semibold tracking-wide truncate max-w-[180px]">
+                          <p className="font-heading text-sm text-textMain font-semibold tracking-wide break-words leading-snug pt-0.5">
                             {item.senderName}
                           </p>
                         </div>
-                        <Quote className="w-4 h-4 text-accent/30 shrink-0 group-hover:text-accent/60 transition-colors" />
+                        <Quote className="w-4 h-4 text-accent/30 shrink-0 mt-1 group-hover:text-accent/60 transition-colors" />
                       </div>
 
                       <p className="font-sans text-xs sm:text-[13px] text-textMuted leading-relaxed italic break-words whitespace-pre-line">
