@@ -87,7 +87,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   if (isJp) {
     const jpCoupleName = coupleNameStr;
     if (guestName) {
-      const title = `💌 招待状: ${guestName} 様 — 結婚披露宴のご案内 | ${jpCoupleName}`;
+      const title = `💌 招待状: ${guestName} 様 — ご招待申し上げます | ${jpCoupleName}`;
       const description = `謹啓　${guestName} 様、${jpCoupleName}の結婚披露宴へご案内申し上げます。皆様と幸せなひとときをご一緒できることを心より楽しみにしております。`;
       const ogTitle = `💌 招待状: ${guestName} 様 | ${jpCoupleName} 結婚式のご案内`;
 
@@ -126,7 +126,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     }
 
     // Default JP metadata
-    const title = `${jpCoupleName} — 結婚披露宴のご案内 (2026年12月12日)`;
+    const title = `${jpCoupleName} — ご招待申し上げます (2026年12月12日)`;
     const description = `謹啓　${jpCoupleName}の結婚披露宴へご案内申し上げます。2026年12月12日、The ADORA Center 3階 エメラルドホール（ホーチミン市タンソンニャット坊ホアンヴァンツー通り431番地）にて皆様のお越しを心よりお待ち申し上げます。`;
 
     return {

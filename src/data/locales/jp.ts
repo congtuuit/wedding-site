@@ -3,7 +3,7 @@ import { WeddingLocaleDictionary } from "@/types/locale";
 export const jpLocale: WeddingLocaleDictionary = {
   opening: {
     invitationHonorificPersonalized: "謹啓　時下ますますご清祥のこととお慶び申し上げます",
-    invitationHonorificGeneral: "結婚披露宴のご案内",
+    invitationHonorificGeneral: "ご招待申し上げます",
     openButton: "招待状を開く",
     openingProgress: "招待状を開いています...",
     hintLoading: "音楽を準備しています...",
